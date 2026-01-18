@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil - Sonatrach</title>
+    <style>
+        @charset "utf-8";
+ /* CSS STYLES AT Admin Personnels 01*/
+
+ *{padding:0; margin:0; box-sizing:border-box;}
+
+ body{font-family:'Inter Regular'; background:#fff url("../imgs/bg-header.png")center top no-repeat;}
+ .conainer-main-header{width:100%; padding:0 10px; margin-bottom:20px;}
+
+ .main-header{width:100%; max-width:1400px; height:100px; display:flex; justify-content:space-between;
+  align-items:center; margin:0 auto;}
+ .container-main-brands{height:100px; display:flex; align-items:center;}
+ .main-logo{width:140px; height:100px; background:url("../imags/iiss.png")center center no-repeat;
+ background-size:contain;}
+ .main-titles{margin:10px 0 0 50px;}
+ .main-titles h2{color:#006838; font-family:'Inter Bold'; font-size:25px; text-transform:uppercase;}
+ .main-titles h5{color:#006838; font-family:'Inter Medium'; font-size:16px;}
+
+ .container-main-menu{width:100%;}
+
+ .main-user-box{display:flex; align-items:center;}
+ .user-box{display:flex; margin-right:20px;}
+ .user-box i[role="user-icone"]{width:18px; height:18px; background: #006838; border-radius:50%;}
+ .user-box figure{color:#006838; font-family:'Inter Medium'; font-size:15px; margin:0 10px;}
+ .user-box p{color:#008844; font-family:'Inter Medium'; font-size:15px;}
+
+ .btn-logout{display:flex; width:auto; height:30px; align-items:center; background:#006838; color:#fff;
+  font-family:'Inter Medium'; font-size:13px; padding:0 10px; border-radius:4px; transition:0.2s;}
+ .btn-logout:hover{background:#004d28;}
+ .envelope-main-content{width:100%; max-width:1400px; margin:0 auto; padding:25px 0;}
+
+ .container-admin-rubric{width:111%; max-width:950px; display:flex; justify-content:space-between;
+ margin:0 auto;}
+
+ .left-box-rubric{width:100%; max-width:580px; display:flex; justify-content:space-between;}
+ .right-box-rubric{width:100%; max-width:580px; display:flex; justify-content:space-between;}
+
+ .box-admin-rubric{width:100%; max-width:300px; min-height:320px; position:relative; overflow:hidden;
+ border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.5); margin-right:20px;
+ background:linear-gradient(0deg, #ffffff 0%, #e8f5e8 50%); outline:1px solid #fff;}
+ .box-admin-rubric:last-child{margin-right:0;}
+
+ .header-admin-rubric{width:100%; height:190px; display:flex; flex-direction:column; justify-content:space-around;  align-items:center; margin-bottom:10px;}
+
+ .header-admin-rubric h3{color:#fff; font-family:'Inter Bold'; font-size:20px; text-transform:uppercase;
+ margin-top:-50px;}
+
+ div[role="img-conge"]{background:url("../imgs/img-bg-cong.png")0 0 no-repeat, linear-gradient(#79c991, #006838);}
+ div[role="img-relic"]{background:url("../imgs/img-bg-relc.png")0 0 no-repeat, linear-gradient(#79c991, #006838);}
+ div[role="img-malad"]{background:url("../imgs/img-bg-mald.png")0 0 no-repeat, linear-gradient(#79c991, #006838);}
+ div[role="img-exept"]{background:url("../imgs/img-bg-expt.png")0 0 no-repeat, linear-gradient(#79c991, #006838);}
+
+ i[role="icone-rubric-conge"]{display:block; width:65px; height:66px;
+ background:#FDB913; border-radius:50%;}
+ i[role="icone-rubric-relic"]{display:block; width:65px; height:66px;
+ background:#FDB913; border-radius:50%;}
+ i[role="icone-rubric-malad"]{display:block; width:65px; height:66px;
+ background:#FDB913; border-radius:50%;}
+ i[role="icone-rubric-exept"]{display:block; width:65px; height:66px;
+ background:#FDB913; border-radius:50%;}
+
+ .content-admin-rubric{padding:10px;}
+
+ .btn-hat-link{display:flex; align-items:center; width:230px; height:40px; background:#fff; border:1px solid #006838;  border-radius:20px; margin:0 auto 5px auto; transition:0.2s;}
+ .btn-hat-link span{color:#006838; font-family:'Inter Medium'; font-size:15px;}
+ .hat-link{display:block; width:34px; height:34px; border-radius:20px; margin:0 10px 0 2px;}
+ i[role="list-link"]{background:#006838;}
+ i[role="list-cale"]{background:#006838;}
+
+ .btn-hat-link:hover{background:#006838;}
+ .btn-hat-link:hover span{color:#FDB913;}
+
+ .tableau-responsive{width:100%; border:1px solid #a7b7d3;}
+ .tableau-responsive p{color:#6b7e7c; font-size:14px;}
+ .tableau-responsive thead p{color:#fff; font-size:16px;}
+ .tableau-responsive tbody p{color:#596b8a; font-size:14px;}
+ .tableau-responsive thead td{height:44px; background:#006838;}
+ .tableau-responsive tbody tr:nth-child(even){background:#f4f7fa;}
+ .tableau-responsive tbody tr:nth-child(odd){background:#e9eff4;}
+ .tableau-responsive td{height:40px; text-align:center;}
+ .td-vert{background:#79c991;}
+ .td-rouge{background:#f88d79;}
+
+ .mtb-05{margin:05px auto!important;}
+ .mtb-10{margin:10px auto!important;}
+ .mtb-20{margin:20px auto!important;}
+ .mtb-30{margin:30px auto!important;}
+ .mtb-40{margin:40px auto!important;}
+ .mtb-50{margin:50px auto!important;}
+ .mtb-60{margin:60px auto!important;}
+
+ .mt-05{margin-top:05px!important;}
+ .mt-10{margin-top:10px!important;}
+ .mt-20{margin-top:20px!important;}
+ .mt-30{margin-top:30px!important;}
+ .mt-40{margin-top:40px!important;}
+ .mt-50{margin-top:50px!important;}
+ .mt-60{margin-top:60px!important;}
+
+ .mb-05{margin-bottom:05px!important;}
+ .mb-10{margin-bottom:10px!important;}
+ .mb-20{margin-bottom:20px!important;}
+ .mb-30{margin-bottom:30px!important;}
+ .mb-40{margin-bottom:40px!important;}
+ .mb-50{margin-bottom:50px!important;}
+ .mb-60{margin-bottom:60px!important;}
+
+
+ .mr-05{margin-right:05px!important;}
+ .mr-10{margin-right:10px!important;}
+ .mr-20{margin-right:20px!important;}
+
+ .ml-05{margin-left:05px!important;}
+ .ml-10{margin-left:10px!important;}
+ .ml-20{margin-left:20px!important;}
+
+
+
+
+ h1,h2,h3,h4,h5,h6{font-weight:normal;}
+ p{font-family:'Inter Regular';}
+ strong{font-family:'Inter SemiBold'; font-weight:normal;}
+
+ a{text-decoration:none; outline:none;}
+ img{max-width:100%; height:auto;}
+
+ li{list-style-type:none;}
+ em{font-style:normal;}
+
+
+ .nav i[role="accueil"]{display:block; width:33px; height:23px;
+ background:url("../imgs/menu-icone-accueil.png")center center no-repeat; margin:0 auto 5px auto;}
+
+ .nav i[role="conges"]{display:block; width:33px; height:23px;
+  background:url("../imgs/menu-icone-edit.png")center center no-repeat; margin:0 auto 5px auto;}
+
+ .nav i[role="bonsortie"]{display:block; width:33px; height:23px;
+  background:url("../imgs/menu-icone-sort.png")center center no-repeat; margin:0 auto 5px auto;}
+
+ .nav i[role="mutation"]{display:block; width:33px; height:23px;
+  background:url("../imgs/menu-icone-muta.png")center center no-repeat; margin:0 auto 5px auto;}
+
+ .nav i[role="missions"]{display:block; width:33px; height:23px;
+  background:url("../imgs/menu-icone-user.png")center center no-repeat; margin:0 auto 5px auto;}
+
+ .nav i[role="formations"]{display:block; width:33px; height:23px;
+  background:url("../imgs/menu-icone-learn.png")center center no-repeat; margin:0 auto 5px auto;}
+
+
+
+
+
+ .nav i[role="arrow-nav"]{display:block; width:9px; height:6px;
+  background:url("../imgs/arrow-blue.png")center center no-repeat; margin:8px auto;}
+
+ .container-nav{width:100%; max-width:1400px; height:90px; display:flex; justify-content:center; align-items:center; margin:0 auto;}
+
+
+
+ .nav {
+   display:none;
+   position:fixed;
+   top:0;
+   bottom:0;
+   left:0;
+   right:0;
+   z-index:900;
+   overflow-x:hidden;
+   overflow-y:auto;
+ }
+ .nav ul {
+   display: block;
+   position: relative;
+   zoom: 1;
+   list-style-type: none;
+   margin: 0;
+   padding: 0;
+ }
+ .nav li {
+   cursor: pointer
+ }
+ .nav li.nav-active > a, .nav li:hover > a {
+   color: #006838;
+ }
+ .nav .nav-submenu > ul {
+   margin-left:10px
+ }
+ .nav .nav-submenu > a {
+   padding-right: 30px !important
+ }
+ .nav a, .nav a:active, .nav a:hover, .nav a:visited {
+   color: #006838;
+ }
+ .nav .nav-submenu > a:after {
+   position: absolute;
+   display: block;
+   right: 10px;
+   top: 1px;
+ }
+ .nav-lock-scroll {
+   overflow: hidden
+ }
+ .nav-button {
+   display: block;
+   width: 26px;
+   height: 27px;
+   position: fixed;
+   top:10px;
+   right:10px;
+   cursor: pointer;
+   text-decoration: none;
+   background:#006838;
+   z-index: 902;
+ }
+ .nav-close {
+   position: fixed;
+   top: 0;
+   width: 26px;
+   height: 27px;
+   cursor: pointer;
+   text-decoration: none;
+   background: #006838;
+   padding: 6px;
+   z-index: 902;
+ }
+ .nav a, .nav a:active, .nav a:hover, .nav a:visited {
+   position:relative;
+     text-decoration:none;
+ }
+
+ .lien-nav-p1{height:80px; display:flex; flex-direction:column; justify-content:center; align-items:center;
+ font-family:'Inter Medium'; font-size:15px; padding:0 25px 0; text-decoration:none;}
+ .lien-nav-p1:hover{color:#004d28!important;}
+
+ .lien-nav-p2{height:40px; display:flex; align-items:center; color:#fff!important; font-family:'Inter Regular';  background:#006838; padding:0 15px 0; border-radius:3px; margin-top:1px; text-decoration:none; transition:0.3s;}
+ .lien-nav-p2:hover{background:#004d28; color:#fff!important; transition:0s;}
+
+
+ @media only screen and (min-width:1081px) {
+   .nav {
+     display: block;
+     position: relative;
+     bottom: auto;
+     overflow: visible
+   }
+   .nav li {
+     position: relative;
+     white-space: nowrap
+   }
+   .nav > ul > li {
+     display: inline-block;
+     border-top: none;
+   }
+   .nav ul {
+     display: block
+   }
+   .nav ul ul {
+     display: none;
+     position: absolute;
+     top: 100%;
+     left: 0;
+     z-index: 901;
+   }
+   .nav ul ul ul {
+     top: 0px;
+     left: 100%;
+     z-index: 902
+   }
+   .nav ul ul ul ul {
+     z-index: 903
+   }
+   .nav ul ul ul ul ul {
+     z-index: 904
+   }
+   .nav ul ul li.nav-left > ul {
+     left: auto;
+     right: 100%;
+   }
+   .nav-no-js .nav li:hover > ul {
+     display: block
+   }
+   .nav-button {
+     display: none
+   }
+   .nav > ul > li {}
+   .nav ul ul ul li:first-child {
+     border-top: none
+   }
+   .nav .nav-left > ul {}
+   .nav .nav-submenu li {
+     min-width: 110px
+   }
+   .nav .nav-submenu > ul {
+     margin:-1px 0 0 0;
+   }
+ }
+ @media only screen and (max-width:1081px) {
+   .nav-no-js .nav-button:hover + .nav, .nav-no-js .nav-button:hover + .nav + .nav-close, .nav-no-js .nav:hover, .nav-no-js .nav:hover + .nav-close {
+     display: block
+   }
+ }
+
+        .nav ul ul {
+  display: none;
+  position: absolute;
+  background: #ffffff;
+  border: 1px solid #006838;
+  padding: 0;
+  margin: 0;
+  z-index: 1000;
+}
+
+.nav ul li {
+  position: relative;
+}
+
+.nav ul li:hover > ul {
+  display: block;
+}
+
+.nav ul ul li {
+  width: 180px;
+}
+
+.nav ul ul li a {
+  display: block;
+  padding: 10px;
+  color: #006838;
+  text-decoration: none;
+}
+
+.nav ul ul li a:hover {
+  background: #e8f5e8;
+}
+
+ @media screen and (min-width:360px) and (max-width:1080px)
+ {
+     .container-admin-rubric{max-width:100%; flex-direction:column; justify-content:center; align-items:center;}
+     .left-box-rubric{margin-bottom:20px;}
+
+     .conainer-main-header{width:100%; padding:10px;}
+
+     .main-header{width:calc(100% - 20px); max-width:100%; height:auto; display:flex; flex-direction:column;
+     justify-content:center; align-items:center; margin:0 auto;}
+
+     .main-logo{width:130px; height:63px; margin-bottom:10px;}
+
+     .container-main-brands{height:auto; display:flex; flex-direction:column; align-items:center; margin-bottom:20px;}
+
+     .main-titles{margin:10px auto 10px auto;}
+     .main-titles h2{font-size:20px;}
+     .main-titles h5{font-size:13px;}
+
+     .user-box i[role="user-icone"]{width:25px;}
+
+     .user-box figure{margin:0 10px 0 0;}
+
+     .container-nav{height:0;}
+     .nav{max-width:380px;}
+     .lien-nav-p1{height:50px; display:flex; flex-direction:row; justify-content:flex-start; align-items:center;
+      background:#e8f5e8; padding:0 10px 0; border-bottom: 1px solid #79c991; text-decoration:none; position:relative;}
+     .nav-submenu:last-child .lien-nav-p1{border-bottom:none;}
+     .lien-nav-p2{background:#b8e5c4; color:#006838!important;}
+
+     .nav .nav-submenu > ul{margin-left:0;}
+
+     .nav i{margin:0 10px 0 0!important;}
+
+     .nav i[role="arrow-nav"]{position:absolute; top:22px; right:0;}
+ }
+
+    </style>
+</head>
+<body>
+<form th:action="@{/Erpp}" th:object="${Erp}">
+    <section class="conainer-main-header"><!--container main header-->
+        <section class="main-header"><!--main header-->
+            <div class="container-main-brands">
+                <br>
+                <div class="main-logo"> </div>
+                <hgroup class="main-titles">
+                    <h2>admin personnels</h2>
+
+                </hgroup>
+            </div>
+            <div class="main-user-box">
+
+                <a href="/Sarah" class="btn-logout">Déconnexion</a>
+            </div>
+        </section><!--fin main header-->
+    </section><!--fin container main header-->
+    <section class="container-main-menu"><!--container main menu-->
+
+    </section><!--fin container main menu-->
+    <section class="envelope-main-content"><!--envelope main content-->
+        <section class="container-admin-rubric"><!--container admin rubric-->
+
+            <section class="left-box-rubric">
+
+                <div class="box-admin-rubric"><!--box admin rubric-->
+                    <div class="header-admin-rubric" role="img-relic">
+                        <br>
+                        <h3>Inscription</h3>
+                    </div>
+
+                    <div class="content-admin-rubric">
+                        <a href="/BbonSortie" class="btn-hat-link">
+                            <i class="hat-link" role="list-link"></i>
+                            <span>Liste des inscriptions</span>
+                        </a>
+                    </div>
+                </div><!--fin box admin rubric-->
+            </section>
+            <section class="right-box-rubric">
+                <div class="box-admin-rubric"><!--box admin rubric-->
+                    <div class="header-admin-rubric" role="img-malad">
+                        <br>
+                        <h3>Paiement</h3>
+                    </div>
+                    <div class="content-admin-rubric">
+                        <a href="/Afficher" class="btn-hat-link">
+                            <i class="hat-link" role="list-link"></i>
+                            <span>Consulter le paiement</span>
+                        </a>
+                    </div>
+                </div><!--fin box admin rubric-->
+            </section>
+            <section class="right-box-rubric">
+                <div class="box-admin-rubric"><!--box admin rubric-->
+                    <div class="header-admin-rubric" role="img-malad">
+                       <br>
+                        <h3>Adhérent</h3>
+                    </div>
+                    <div class="content-admin-rubric">
+                        <a href="/Mision" class="btn-hat-link">
+                            <i class="hat-link" role="list-link"></i>
+                            <span>Liste des adhérents</span>
+                        </a>
+
+                    </div>
+                </div><!--fin box admin rubric-->
+
+            </section>
+        </section><!--fin container admin rubric-->
+    </section><!--fin envelope main content-->
+</form>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Maven / Gradle
+target/
+out/
+
+# Logs
+*.log
+
+# Configuration sensible
+application.properties
+application.yml
+
+# OS
+.DS_Store
